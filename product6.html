@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Green Themed Image Viewer with QR Scan and About Us</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #eefaf0;
+      color: #333;
+    }
+
+    /* Container */
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 25px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      border: 1px solid #cce5d0;
+      position: relative;
+    }
+
+    /* Headline Style */
+    #headline {
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      color: #2e7d32;
+      margin-bottom: 20px;
+    }
+
+    /* Button Container */
+    .button-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    /* Navigation & "Click and Win" Buttons */
+    .nav-button {
+      padding: 14px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #4CAF50;
+      color: #fff;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    .nav-button:hover:not(:disabled) {
+      background-color: #45a049;
+      transform: scale(1.05);
+    }
+    .nav-button:disabled {
+      background-color: #b2d8b2;
+      cursor: not-allowed;
+    }
+
+    /* Changed Button Style for "Click and Win" */
+    #click-win-button {
+      padding: 14px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #ff9800;
+      color: #fff;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    #click-win-button:hover {
+      background-color: #fb8c00;
+      transform: scale(1.05);
+    }
+
+    /* Image Section */
+    .image-container {
+      max-width: 100%;
+      height: 350px;
+      margin: 0 auto 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cce5d0;
+      background-color: #f9f9f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Image */
+    .image {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: opacity 0.4s ease;
+      opacity: 1;
+    }
+
+    /* Caption */
+    #caption {
+      padding: 15px;
+      background-color: #e8f5e9;
+      border-radius: 8px;
+      font-size: 16px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* Product message */
+    #product-message {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #c8e6c9;
+      border-radius: 8px;
+      font-size: 16px;
+      color: #2e7d32;
+      line-height: 1.5;
+      text-align: center;
+      transition: opacity 0.3s ease;
+    }
+
+    /* About Us Section */
+    #about-us {
+      margin-top: 30px;
+      padding: 15px;
+      background-color: #a5d6a7;
+      border-radius: 8px;
+      font-size: 16px;
+      color: #1b5e20;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    #home-button {
+      display: block;
+      margin: 20px auto 0 auto;
+      padding: 10px 20px;
+      background-color: #66bb6a;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      text-align: center; /* Ensures text is centered inside the button */
+    }
+    #home-button:hover {
+      background-color: #558b2f;
+      transform: scale(1.05);
+    }
+
+    /* Responsive styles */
+    @media(max-width: 600px) {
+      #home-button {
+        font-size: 13px;
+        padding: 8px 16px;
+        margin: 15px auto 0 auto;
+      }
+      .button-container {
+        flex-direction: column;
+        gap: 15px;
+      }
+      button {
+        width: 80%;
+        padding: 12px;
+        font-size: 14px;
+      }
+      #caption, #product-message, #about-us {
+        font-size: 15px;
+        padding: 12px;
+      }
+    }
+
+    /* Popup message box style */
+    #popup-message {
+      display: none; /* Hidden by default */
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #fff3cd; /* Light yellow */
+      color: #856404; /* Dark yellow text */
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      font-size: 18px;
+      max-width: 80%;
+      z-index: 10000;
+      text-align: center;
+    }
+
+    .home-link {
+      display: block;
+      margin: 20px auto 0 auto;
+      padding: 10px 20px;
+      background-color: #66bb6a;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    .home-link:hover {
+      background-color: #558b2f;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="region" aria-label="Image Viewer">
+    <!-- Headline -->
+    <div id="headline">SDD Straight</div>
+    <!-- Navigation & "Click and Win" Buttons -->
+    <div class="button-container" role="navigation" aria-label="Navigation Buttons">
+      <button id="prev-button" aria-label="Previous Image" class="nav-button">Previous</button>
+      <button id="click-win-button" aria-label="Click and Win" style="background-color:#ff9800;">Click and Win</button>
+      <button id="next-button" aria-label="Next Image" class="nav-button">Next</button>
+    </div>
+
+    <!-- Image Display Area -->
+    <div class="image-container" aria-busy="true">
+      <img id="image" src="" alt="Displayed Image" class="image" aria-hidden="false" />
+    </div>
+    
+    <!-- Caption -->
+    <div id="caption" aria-live="polite"></div>
+
+    <!-- Remove the original button and replace with this -->
+    <a href="productbuy6.html" id="home-button" aria-label="Go to Home Page" class="home-link">Buy Now</a>
+     
+    <!-- Dynamic Product Message -->
+    <div id="product-message"></div>
+    <!-- About Us Section -->
+    <div id="about-us">
+      <h2>About Us</h2>
+      <p>
+       At Crowns4Queens_Beautyglam, we offer top-quality hair extensions, and wigs. Our goal is to provide you with the best products for all your hair styling needs, whether you're a salon professional or personal user.
+      </p>
+    </div>
+    <!-- Home Button moved below -->
+    <a href="index.html" id="home-button" aria-label="Go to Home Page">Home</a>
+    <!-- Popup message box -->
+    <div id="popup-message"></div>
+  </div>
+  
+  <!-- Footer -->
+  <footer>
+    <!-- Social Media Section -->
+    <div id="social-media" style="margin-top: 30px; text-align: center;">
+      <h3 style="color:#2e7d32; margin-bottom: 15px;">Follow Us</h3>
+      <a href="https://facebook.com" target="_blank" aria-label="Facebook" style="margin: 0 10px; display: inline-block;">
+        <img src="https://cdn-icons-png.flaticon.com/24/733/733547.png" alt="Facebook" style="width:24px; height:24px; vertical-align: middle;">
+      </a>
+      <a href="https://twitter.com" target="_blank" aria-label="Twitter" style="margin: 0 10px; display: inline-block;">
+        <img src="https://cdn-icons-png.flaticon.com/24/733/733579.png" alt="Twitter" style="width:24px; height:24px; vertical-align: middle;">
+      </a>
+      <a href="https://instagram.com" target="_blank" aria-label="Instagram" style="margin: 0 10px; display: inline-block;">
+        <img src="https://cdn-icons-png.flaticon.com/24/2111/2111463.png" alt="Instagram" style="width:24px; height:24px; vertical-align: middle;">
+      </a>
+      <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn" style="margin: 0 10px; display: inline-block;">
+        <img src="https://cdn-icons-png.flaticon.com/24/174/174857.png" alt="LinkedIn" style="width:24px; height:24px; vertical-align: middle;">
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const images = [
+      {
+        src: "img/3333.jpg",
+        name: "Beautiful Landscape",
+        size: "1920x1080",
+        price: "$100",
+        description: "Experience breathtaking views of nature's untouched beauty with this stunning landscape photo."
+      },
+      {
+        src: "img/4.jpg",
+        name: "City Skyline",
+        size: "1280x720",
+        price: "$150",
+        description: "Capture the vibrant energy of the city skyline, perfect for urban enthusiasts."
+      },
+      {
+        src: "img/5555.jpeg",
+        name: "Sunset Beach",
+        size: "2560x1440",
+        price: "$200",
+        description: "Relax with a serene sunset at the beach, bringing calm and tranquility to your space."
+      }
+    ];
+
+    let currentIndex = 0;
+    const imgEl = document.getElementById('image');
+    const captionEl = document.getElementById('caption');
+    const messageEl = document.getElementById('product-message');
+    const prevBtn = document.getElementById('prev-button');
+    const nextBtn = document.getElementById('next-button');
+    const clickWinBtn = document.getElementById('click-win-button');
+    const popupMsg = document.getElementById('popup-message');
+
+    function showImage(index) {
+      disableButtons(true);
+      imgEl.style.opacity = 0;
+
+      setTimeout(() => {
+        const data = images[index];
+        imgEl.src = data.src;
+        captionEl.innerHTML = `
+          <strong>Size:</strong> ${data.size}<br>
+          <strong>Price:</strong> ${data.price}
+        `;
+        fadeMessage(data.description);
+        imgEl.onload = () => {
+          imgEl.style.opacity = 1;
+          disableButtons(false);
+        };
+      }, 300);
+    }
+
+    function fadeMessage(text) {
+      messageEl.style.opacity = 0;
+      setTimeout(() => {
+        messageEl.innerHTML = text;
+        messageEl.style.opacity = 1;
+      }, 300);
+    }
+
+    function disableButtons(state) {
+      prevBtn.disabled = state;
+      nextBtn.disabled = state;
+    }
+
+    // Navigation
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      showImage(currentIndex);
+    });
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage(currentIndex);
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        showImage(currentIndex);
+      } else if (e.key === 'ArrowRight') {
+        currentIndex = (currentIndex + 1) % images.length;
+        showImage(currentIndex);
+      }
+    });
+
+    // Click and Win button
+    document.getElementById('click-win-button').addEventListener('click', () => {
+      // Show the popup message
+      popupMsg.innerHTML = "Sorry, you don't have enough points. Please try again. Don't forget to share.";
+      popupMsg.style.display = 'block';
+
+      // Hide the message after 3 seconds
+      setTimeout(() => {
+        popupMsg.style.display = 'none';
+      }, 3000);
+    });
+
+    // Home button
+    document.getElementById('home-button').addEventListener('click', () => {
+      window.location.href = "index.html"; // update URL as needed
+    });
+
+    // Initialize
+    showImage(currentIndex);
+  </script>
+</body>
+</html>

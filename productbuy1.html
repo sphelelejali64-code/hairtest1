@@ -1,0 +1,164 @@
+<!-- Contact Form - Centered with orange theme, size options, pickup/dropoff, and product name -->
+<div class="contact-center" style="margin-top:50px; display:flex; justify-content:center;">
+  <div class="contact-form-wrapper" style="max-width:500px; width:100%; background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); border:2px solid #ff7f50;">
+    <h2 style="text-align:center; color:#ff7f50; margin-bottom:20px; font-family:'Montserrat', sans-serif;">Contact Us</h2>
+    <form id="orderForm" action="https://formsubmit.co/sphelelejali64@gmail.com" method="POST" style="display:flex; flex-direction:column;">
+      
+      <!-- Product Name (hidden) -->
+      <input type="hidden" name="ProductName" value="Straight Double Drawn" />
+
+      <!-- Size and Price Selector -->
+      <label for="sizeOption" style="margin-top:10px; font-weight:600; font-family:'Montserrat', sans-serif; color:#ff7f50;">Select Size & Price</label>
+      <select id="sizeOption" name="sizeOption" required style="padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:6px; font-family:'Montserrat', sans-serif;">
+        <option value="8 - R200" data-price="200">8 - R200</option>
+        <option value="10 - R350" data-price="350">10 - R350</option>
+        <option value="12 - R500" data-price="500">12 - R500</option>
+       
+      </select>
+
+      <!-- Hidden input to store selected price -->
+      <input type="hidden" id="selectedPrice" name="selectedPrice" value="200">
+
+     
+
+            <!-- Delivery Type: Pickup or Dropoff -->
+<label for="deliveryType" style="margin-top:10px; font-weight:600; font-family:'Montserrat', sans-serif; color:#ff7f50;">Choose Delivery Option</label>
+<select id="deliveryType" name="deliveryType" required style="padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:6px; font-family:'Montserrat', sans-serif;">
+    <option value="Confirm">Choose</option>
+  <option value="Pickup">Pickup</option>
+  <option value="Dropoff">Dropoff</option>
+</select>
+
+<!-- Address label container -->
+<label for="address" style="margin-top:10px; font-weight:600; font-family:'Montserrat', sans-serif; color:#ff7f50;">Address</label>
+<div style="position: relative; display: inline-block;">
+  <input type="text" id="address" name="address" style="padding:10px; padding-right:30px; margin-top:5px; border:1px solid #ccc; border-radius:6px; font-family:'Montserrat', sans-serif;" required />
+  <!-- Copy icon -->
+  <span id="copyIcon" title="Copy Address" style="position: absolute; right:10px; top:50%; transform: translateY(-50%); cursor: pointer; font-size: 18px;">📋</span>
+</div>
+
+<script>
+  const deliveryTypeSelect = document.getElementById('deliveryType');
+  const addressField = document.getElementById('address');
+  const copyIcon = document.getElementById('copyIcon');
+
+  const businessAddress = '230 Kwampisi Dr, Umlazi Y, Umlazi, 4066';
+
+  function updateAddress() {
+    if (deliveryTypeSelect.value === 'Pickup') {
+      addressField.value = businessAddress;
+      addressField.readOnly = true;
+      copyIcon.style.display = 'inline'; // Show copy icon
+    } else {
+      addressField.value = '';
+      addressField.readOnly = false;
+      copyIcon.style.display = 'none'; // Hide copy icon
+    }
+  }
+
+  // Initial setup
+  updateAddress();
+
+  // Listen for delivery type change
+  deliveryTypeSelect.addEventListener('change', updateAddress);
+
+  // Copy to clipboard functionality
+  copyIcon.addEventListener('click', () => {
+    if (addressField.value) {
+      navigator.clipboard.writeText(addressField.value).then(() => {
+        alert('Address copied to clipboard!');
+      });
+    }
+  });
+</script>
+
+
+      <!-- Name -->
+      <label for="name" style="margin-top:10px; font-weight:600; font-family:'Montserrat', sans-serif; color:#ff7f50;">Name</label>
+      <input type="text" id="name" name="name" placeholder="Name" required style="padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:6px; font-family:'Montserrat', sans-serif;">
+      
+      <!-- Email -->
+      <label for="email" style="margin-top:10px; font-weight:600; font-family:'Montserrat', sans-serif; color:#ff7f50;">Email</label>
+      <input type="email" id="email" name="email" placeholder="Email" required style="padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:6px; font-family:'Montserrat', sans-serif;">
+      
+      <!-- Number -->
+      <label for="number" style="margin-top:10px; font-weight:600; font-family:'Montserrat', sans-serif; color:#ff7f50;">Number</label>
+      <input type="number" id="number" name="number" placeholder="Number" required style="padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:6px; font-family:'Montserrat', sans-serif;">
+      
+      <!-- Message -->
+      <label for="message" style="margin-top:10px; font-weight:600; font-family:'Montserrat', sans-serif; color:#ff7f50;">Message</label>
+      <textarea id="message" name="message" placeholder="Message" required style="padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:6px; font-family:'Montserrat', sans-serif; resize:none; height:100px;"></textarea>
+      
+      <!-- Hidden input for template -->
+      <input type="hidden" name="_template" value="table" />
+      
+      <!-- Submit Button -->
+      <button type="submit" style="
+        margin-top:20px; padding:12px; background-color:#ff7f50; /* Orange */
+        color:#fff; border:none; border-radius:6px; font-family:'Montserrat', sans-serif; cursor:pointer; font-size:1em;
+        transition: background-color 0.3s, transform 0.2s;">
+        Submit
+      </button>
+    </form>
+    <div id="thankYouMessage" style="display:none; margin-top:20px; text-align:center;">
+      <h3 style="color:#ff7f50; font-family:'Montserrat', sans-serif;">Thank You!</h3>
+      <p style="font-family:'Montserrat', sans-serif;">Thanks for contacting us! We will get back to you as soon as possible.</p> 
+    </div>
+<div style="text-align:center; margin-bottom:20px;">
+  <a href="index.html" style="
+    display:inline-block;
+    padding:10px 20px;
+    background-color:#ff7f50;
+    color:#fff;
+    border-radius:6px;
+    font-family:'Montserrat', sans-serif;
+    text-decoration:none;
+    font-weight:600;
+    transition: background-color 0.3s, transform 0.2s;">
+    Home
+  </a>
+  </div>
+</div>
+</div>
+
+<!-- Footer -->
+<footer>
+ <!-- Social Media Section -->
+<div id="social-media" style="margin-top: 30px; text-align: center;">
+  <h3 style="color:#2e7d32; margin-bottom: 15px;">Follow Us</h3>
+  <a href="https://facebook.com" target="_blank" aria-label="Facebook" style="margin: 0 10px; display: inline-block;">
+    <img src="https://cdn-icons-png.flaticon.com/24/733/733547.png" alt="Facebook" style="width:24px; height:24px; vertical-align: middle;">
+  </a>
+  <a href="https://twitter.com" target="_blank" aria-label="Twitter" style="margin: 0 10px; display: inline-block;">
+    <img src="https://cdn-icons-png.flaticon.com/24/733/733579.png" alt="Twitter" style="width:24px; height:24px; vertical-align: middle;">
+  </a>
+  <a href="https://instagram.com" target="_blank" aria-label="Instagram" style="margin: 0 10px; display: inline-block;">
+    <img src="https://cdn-icons-png.flaticon.com/24/2111/2111463.png" alt="Instagram" style="width:24px; height:24px; vertical-align: middle;">
+  </a>
+  <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn" style="margin: 0 10px; display: inline-block;">
+    <img src="https://cdn-icons-png.flaticon.com/24/174/174857.png" alt="LinkedIn" style="width:24px; height:24px; vertical-align: middle;">
+  </a>
+</div>
+</footer>
+
+
+<!-- JavaScript to update hidden price based on size selection -->
+<script>
+  const sizeSelect = document.getElementById('sizeOption');
+  const priceInput = document.getElementById('selectedPrice');
+
+  sizeSelect.addEventListener('change', function() {
+    const selectedOption = sizeSelect.options[sizeSelect.selectedIndex];
+    const price = selectedOption.getAttribute('data-price');
+    priceInput.value = price;
+  });
+</script>
+
+<!-- CSS hover effect for button -->
+<style>
+  /* Hover effect for the submit button: darker orange with slight scale */
+  button[type="submit"]:hover {
+    background-color: #e76f3f; /* Darker orange on hover */
+    transform: scale(1.02);
+  }
+</style>

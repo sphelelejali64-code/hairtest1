@@ -1,0 +1,261 @@
+/* Reset some default styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body styling */
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Header styles */
+header {
+  background-color: #2c3e50;
+  padding: 30px 20px;
+  text-align: center;
+  color: #fff;
+}
+
+header h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+}
+
+/* Navigation styles */
+nav {
+  display: flex;
+  justify-content: center;
+  background-color: #34495e;
+}
+
+nav a {
+  padding: 15px 25px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.2s;
+}
+
+nav a:hover {
+  background-color: #2c3e50;
+  transform: translateY(-2px);
+}
+
+/* Section styles */
+section {
+  padding: 50px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Heading styles */
+h2 {
+  font-size: 2em;
+  margin-bottom: 20px;
+  color: #d35400; /* Accent color for section titles */
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Gallery layout */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Product card styles */
+.product {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 500px;
+  background: #fff;
+  border-radius: 50px; /* Fully rounded corners for a modern look */
+  overflow: hidden;
+  flex: 1 1 calc(20% - 20px);
+  max-width: 350px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 10px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 60px rgba(0,0,0,0.2);
+}
+
+/* Product image styles */
+.product img {
+  max-height: 150px;
+  width: auto;
+  max-width: 150%;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.product img:hover {
+  transform: scale(1.05);
+}
+
+/* Product title */
+h3 {
+  margin: 15px 0 10px;
+  font-size: 1.2em;
+  text-align: center;
+  color: #2c3e50;
+}
+
+/* Price styling */
+p {
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.1em;
+  margin-bottom: 15px;
+  color: #16a085; /* Teal accent for price */
+}
+
+/* Label styles */
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+  color: #34495e;
+}
+
+/* Select dropdown styles */
+select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1em;
+  transition: border-color 0.2s;
+}
+
+select:focus {
+  border-color: #d35400;
+  outline: none;
+}
+
+/* Button styles for links and actions */
+.product-link-button {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #16a085;
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin: 20px auto; /* Centers the button horizontally */
+  width: 60%;
+  text-align: center; /* Centers the text inside the button */
+}
+
+.product-link-button:hover {
+  background-color: #e67e22;
+}
+
+/* Footer styling */
+footer {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 50px;
+}
+
+footer p {
+  margin: 8px 0;
+}
+
+/* Responsive styles */
+@media(max-width: 992px){
+  .product {
+    flex: 1 1 calc(33.33% - 20px);
+  }
+}
+
+@media(max-width: 768px){
+  .product {
+    flex: 1 1 calc(50% - 20px);
+  }
+}
+
+@media(max-width: 480px){
+  .product {
+    flex: 1 1 100%;
+  }
+}
+
+
+
+
+
+.sliding-section {
+  overflow: hidden;
+  width: 100%;
+  background: #fff; /* optional background */
+}
+
+/* Container that hides overflowing images */
+.slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Inner wrapper that moves left infinitely */
+.slides {
+  display: flex;
+  width: calc(200%); /* Total width: 2x images */
+  animation: scroll 20s linear infinite;
+}
+
+/* Image styling */
+.slides img {
+  width: 150px; /* Adjust size as needed */
+  margin-right: 10px;
+  flex-shrink: 0;
+  border-radius: 8px; /* optional */
+}
+
+/* Keyframes for scrolling */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+
+
+
+/* Example sliding animation (modify as needed) */
+@keyframes slide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.sliding-section .slides {
+  display: flex;
+  animation: slide 20s linear infinite;
+}
+
+
+
+

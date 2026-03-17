@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8f5; /* Light greenish background */
+        }
+        header {
+            background-color: #2e7d32; /* Dark green */
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+        }
+        nav {
+            margin-top: 10px;
+        }
+        nav a {
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1603991324459-4c8d37b0f0f0');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            padding: 20px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3em;
+            margin-top: 20px;
+        }
+        /* Style for the image under welcome */
+        .welcome-img {
+            margin-top: 20px;
+            max-width: 80%;
+            height: auto;
+            border-radius: 10px;
+        }
+        section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2e7d32; /* Green headings */
+        }
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .product {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            width: 250px;
+            margin: 15px;
+            overflow: hidden;
+            text-align: center;
+        }
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .product img:hover {
+            transform: scale(1.1);
+        }
+        .product h3 {
+            margin: 10px 0;
+            font-size: 1.2em;
+            color: #388e3c; /* Slightly lighter green for product titles */
+        }
+        .product p {
+            padding: 0 10px 10px 10px;
+            color: #555;
+        }
+        footer {
+            background-color: #2e7d32; /* Match header */
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        /* Responsive adjustments */
+        @media(max-width: 768px) {
+            .products {
+                flex-direction: column;
+                align-items: center;
+            }
+            .product {
+                width: 80%;
+            }
+        }
+
+
+
+
+        /* Zoom effect for images */
+.zoomable-img {
+  cursor: zoom-in;
+  transition: transform 0.3s ease;
+}
+
+.zoomable-img.zoomed {
+  transform: scale(2); /* Adjust scale as needed */
+  cursor: zoom-out;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Explore</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#products">Products</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Crowns4Queens_Beautyglam</h1>
+        <img src="img/5555.jpeg" alt="Beautiful Hair" class="welcome-img" />
+    </section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p style="text-align:center; max-width:800px; margin:auto;">
+            At Crowns4Queens_Beautyglam, we offer top-quality hair extensions,and wigs. Our goal is to provide you with the best products for all your hair styling needs, whether you're a salon professional or personal user.
+        </p>
+    </section>
+
+    <section id="products">
+        <h2>Our Products</h2>
+        <div class="products">
+            <div class="product">
+                <img src="img/b.png" alt="Hair Extension" />
+                <h3>Luxury Hair Extensions</h3>
+                <p>Soft, silky, and natural-looking hair extensions in various shades and lengths.</p>
+            </div>
+            <div class="product">
+                <img src="img/8.jpeg" alt="Wigs" />
+                <h3>Wigs & Hairpieces</h3>
+                <p>High-quality wigs available in different styles and colors for a flawless look.</p>
+            </div>
+            <div class="product">
+                <img src="img/16.jpeg" alt="Hair Care" />
+                <h3>Hair Care Products</h3>
+                <p>Shampoos, conditioners, and treatments to keep your hair healthy and shiny.</p>
+            </div>
+
+    </div>
+</style>
+
+
+
+<!-- Your existing galleries with updated class -->
+<!-- Gallery 1: Classic Grid -->
+<section id="gallery1" style="padding:40px 20px;">
+    <h2 style="text-align:center; margin-bottom:20px;">Gallery 1 - Classic Grid</h2>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
+        <img src="img/19.jpg" alt="Gallery 1 Image 1" class="zoomable-img" style="width:100%; border-radius:8px;">
+        <img src="img/55.avif" alt="Gallery 1 Image 2" class="zoomable-img" style="width:100%; border-radius:8px;">
+        <img src="img/2.avif" alt="Gallery 1 Image 3" class="zoomable-img" style="width:100%; border-radius:8px;">
+        <img src="img/5.webp" alt="Gallery 1 Image 4" class="zoomable-img" style="width:100%; border-radius:8px;">
+    </div>
+</section>
+
+<!-- Gallery 2: Masonry Layout with varied sizes -->
+<section id="gallery2" style="padding:40px 20px; background-color:#f0f8f5;">
+    <h2 style="text-align:center; margin-bottom:20px;">Gallery 2 - Masonry Style</h2>
+    <div style="column-count: 3; column-gap:10px;">
+        <img src="img/55.avif" alt="Gallery 2 Image 1" class="zoomable-img" style="width:100%; border-radius:8px; display:block; margin-bottom:10px;">
+        <img src="img/18.jpg" alt="Gallery 2 Image 2" class="zoomable-img" style="width:100%; border-radius:8px; display:block; margin-bottom:10px;">
+        <img src="img/8.jpeg" alt="Gallery 2 Image 3" class="zoomable-img" style="width:100%; border-radius:8px; display:block; margin-bottom:10px;">
+        <img src="img/5.webp" alt="Gallery 2 Image 4" class="zoomable-img" style="width:100%; border-radius:8px; display:block; margin-bottom:10px;">
+    </div>
+</section>
+
+<!-- Gallery 3: Horizontal scroll carousel -->
+<section id="gallery3" style="padding:40px 20px;">
+    <h2 style="text-align:center; margin-bottom:20px;">Gallery 3 - Horizontal Carousel</h2>
+    <div style="overflow-x:auto; white-space:nowrap; -webkit-overflow-scrolling: touch;">
+        <img src="img/19.jpg" alt="Gallery 3 Image 1" class="zoomable-img" style="width:300px; height:auto; display:inline-block; margin-right:10px; border-radius:8px;">
+        <img src="img/17.jpg" alt="Gallery 3 Image 2" class="zoomable-img" style="width:300px; height:auto; display:inline-block; margin-right:10px; border-radius:8px;">
+        <img src="img/20.webp" alt="Gallery 3 Image 3" class="zoomable-img" style="width:300px; height:auto; display:inline-block; margin-right:10px; border-radius:8px;">
+        <img src="img/21.jpg" alt="Gallery 3 Image 4" class="zoomable-img" style="width:300px; height:auto; display:inline-block; margin-right:10px; border-radius:8px;">
+    </div>
+</section>
+
+<!-- Blog/News Section -->
+<section id="blog" style="padding:40px 20px;">
+    <h2 style="text-align:center; margin-bottom:20px;">Latest News & Blog</h2>
+    <div style="display:flex; flex-direction:column; gap:20px; max-width:800px; margin:auto;">
+        <div style="background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+            <h3>New Collection Launch</h3>
+            <p>Discover our latest collection of luxurious hair extensions, now available in a variety of shades and styles.</p>
+            <a href="shop.html" style="color:#2e7d32; text-decoration:none;">Read more</a>
+        </div>
+        <div style="background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+            <h3>Hair Care Tips</h3>
+            <p>Learn how to maintain healthy, shiny hair with our expert tips and recommended products.</p>
+            <a href="shop.html" style="color:#2e7d32; text-decoration:none;">Read more</a>
+        </div>
+        <!-- Add more blog posts as needed -->
+    </div>
+</section>
+    </section>
+
+    
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p style="text-align:center;">
+            Address: 230 Kwampisi Dr, Umlazi Y, Umlazi, 4066<br>
+            Phone: ?<br>
+            Email: ?<br>
+            Hours: Mon - Sat, 9am - 8pm
+        </p>
+    </section>
+
+    <!-- Footer -->
+<footer>
+ <!-- Social Media Section -->
+<div id="social-media" style="margin-top: 30px; text-align: center;">
+  <h3 style="color:#ffffff; margin-bottom: 15px;">Follow Us</h3>
+  <a href="https://facebook.com" target="_blank" aria-label="Facebook" style="margin: 0 10px; display: inline-block;">
+    <img src="https://cdn-icons-png.flaticon.com/24/733/733547.png" alt="Facebook" style="width:24px; height:24px; vertical-align: middle;">
+  </a>
+  <a href="https://twitter.com" target="_blank" aria-label="Twitter" style="margin: 0 10px; display: inline-block;">
+    <img src="https://cdn-icons-png.flaticon.com/24/733/733579.png" alt="Twitter" style="width:24px; height:24px; vertical-align: middle;">
+  </a>
+  <a href="https://instagram.com" target="_blank" aria-label="Instagram" style="margin: 0 10px; display: inline-block;">
+    <img src="https://cdn-icons-png.flaticon.com/24/2111/2111463.png" alt="Instagram" style="width:24px; height:24px; vertical-align: middle;">
+  </a>
+  <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn" style="margin: 0 10px; display: inline-block;">
+    <img src="https://cdn-icons-png.flaticon.com/24/174/174857.png" alt="LinkedIn" style="width:24px; height:24px; vertical-align: middle;">
+  </a>
+</div>
+</footer>
+
+
+<script>
+document.querySelectorAll('.zoomable-img').forEach(img => {
+  img.addEventListener('click', () => {
+    img.classList.toggle('zoomed');
+  });
+});
+</script>
+
+</body>
+</html>

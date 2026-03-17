@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Company Portfolio & Gallery</title>
+<style>
+  /* Reset & Base Styles */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #eefaf0;
+    color: #333;
+  }
+
+  /* Header */
+  header {
+    background-color: #2e7d32;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+  }
+  nav {
+    margin-top: 10px;
+  }
+  nav a {
+    color: #fff;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+  }
+  nav a:hover {
+    color: #c8e6c9;
+  }
+
+  /* Container & Sections */
+  .container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+  }
+
+  section {
+    margin-bottom: 50px;
+  }
+
+  /* Section Titles */
+  h2 {
+    font-size: 2em;
+    margin-bottom: 15px;
+    color: #2e7d32;
+    border-bottom: 3px solid #c8e6c9;
+    padding-bottom: 8px;
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+  }
+  .btn-primary {
+    background-color: #4CAF50;
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+  }
+  .btn-warning {
+    background-color: #ff9800;
+    color: #fff;
+  }
+  .btn-warning:hover {
+    background-color: #fb8c00;
+    transform: scale(1.05);
+  }
+  .btn-secondary {
+    background-color: #66bb6a;
+    color: #fff;
+  }
+  .btn-secondary:hover {
+    background-color: #558b2f;
+    transform: scale(1.05);
+  }
+
+  /* Gallery */
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+  }
+  .gallery img {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .gallery img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Cards */
+  .card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+  }
+
+  /* Team grid */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+  }
+  .team-member {
+    text-align: center;
+  }
+  .team-member img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+  }
+
+  /* FAQ styles */
+  .faq-item {
+    margin-bottom: 12px;
+  }
+  .faq-question {
+    background: #c8e6c9;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+  }
+  .faq-question:hover {
+    background: #b2d8b2;
+  }
+  .faq-answer {
+    display: none;
+    padding: 10px;
+    background: #f1f8e9;
+    border-radius: 6px;
+    margin-top: 8px;
+  }
+  .faq-question.active + .faq-answer {
+    display: block;
+  }
+
+  /* Contact & Subscription forms */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  input, textarea {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+  .submit-btn {
+    background-color: #66bb6a;
+    color: #fff;
+    padding: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    border: none;
+    transition: background-color 0.2s;
+  }
+  .submit-btn:hover {
+    background-color: #558b2f;
+  }
+
+  /* Footer */
+  footer {
+    background-color: #2e7d32;
+    color: #fff;
+    padding: 30px 20px;
+    text-align: center;
+  }
+  footer h3 {
+    margin-bottom: 15px;
+  }
+  .social-icons a {
+    margin: 0 10px;
+    display: inline-block;
+  }
+  .social-icons img {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+  }
+
+  /* Responsive styles */
+  @media(max-width: 600px){
+    body { font-size: 14px; }
+    header h1 { font-size: 1.5em; }
+    h2 { font-size: 1.5em; }
+    .btn { width: 80%; font-size: 14px; }
+    .gallery img { width: 100%; height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Crowns4Queens_Beautyglam</h1>
+  <nav>
+    <a href="#about-us">About Us</a>
+    <a href="#our-work">Our Work</a>
+    <a href="#services">Services</a>
+    <a href="#team">Team</a>
+    <a href="#faq">FAQ</a>
+    <a href="#gallery-section">Gallery</a>
+    <a href="#subscribe">Subscribe</a>
+    <a href="#contact-form">Contact</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- Image Carousel Section -->
+  <section id="image-section">
+    <div class="image-container" aria-busy="true">
+      <img id="image" src="" alt="Displayed Image" style="width:100%; border-radius:8px;">
+    </div>
+    <div style="text-align:center; margin-top:10px;">
+      <button class="btn btn-primary" id="prev-button" aria-label="Previous Image">Previous</button>
+      <button class="btn btn-warning" id="click-win-button" aria-label="Click and Win">Click and Win</button>
+      <button class="btn btn-primary" id="next-button" aria-label="Next Image">Next</button>
+    </div>
+    <div id="caption" style="margin-top:10px; text-align:center;"></div>
+    <div id="product-message"></div>
+  </section>
+
+  <!-- Call to action -->
+  <section style="text-align:center; margin:40px 0;">
+    <button id="learn-more-button" class="btn btn-secondary" aria-label="Learn More About Us">
+      Learn More About Our Work
+    </button>
+  </section>
+
+  <!-- About Us -->
+  <section id="about-us" class="card">
+    <h2>About Us</h2>
+    <p>
+      Crowns4Queens_Beautyglam is dedicated to providing top-quality hair extensions, wigs, and beauty products. Our mission is to empower customers to look and feel their best. We pride ourselves on quality, innovation, and excellent customer service.
+    </p>
+  </section>
+
+  <!-- Our Work -->
+  <section id="our-work" class="card">
+    <h2>Our Work</h2>
+    <p>
+      We create stunning hair extensions, custom wigs, and beauty accessories. Our portfolio includes collaborations with top stylists, hair shows, and satisfied clients worldwide. We focus on quality craftsmanship and customer satisfaction.
+    </p>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="card">
+    <h2>Our Services</h2>
+    <ul>
+      <li>Luxury Hair Extensions</li>
+      <li>Custom Wigs & Lace Fronts</li>
+      <li>Styling & Consultation</li>
+      <li>Bridal & Event Hair Design</li>
+      <li>Hair Care Products</li>
+      <li>Training & Workshops</li>
+    </ul>
+  </section>
+
+  <!-- Meet the Team -->
+  <section id="team" class="card">
+    <h2>Meet Our Team</h2>
+    <div class="team-grid">
+      <div class="team-member">
+        <img src="https://via.placeholder.com/100" alt="Jane Doe">
+        <h3>Jane Doe</h3>
+        <p>Founder & Lead Stylist</p>
+      </div>
+      <div class="team-member">
+        <img src="https://via.placeholder.com/100" alt="John Smith">
+        <h3>John Smith</h3>
+        <p>Product Designer</p>
+      </div>
+      <div class="team-member">
+        <img src="https://via.placeholder.com/100" alt="Emily Johnson">
+        <h3>Emily Johnson</h3>
+        <p>Customer Care</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="card">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-question">What products do you offer?</div>
+      <div class="faq-answer">We offer luxury hair extensions, wigs, styling products, and accessories.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">How long does delivery take?</div>
+      <div class="faq-answer">Delivery usually takes 3-7 business days. Expedited options available.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Can I return products?</div>
+      <div class="faq-answer">Yes, returns accepted within 14 days. Please see our Return Policy.</div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery-section" class="card">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <img src="https://via.placeholder.com/200x150" alt="Gallery Image 1" />
+      <img src="https://via.placeholder.com/200x150" alt="Gallery Image 2" />
+      <img src="https://via.placeholder.com/200x150" alt="Gallery Image 3" />
+      <img src="https://via.placeholder.com/200x150" alt="Gallery Image 4" />
+    </div>
+  </section>
+
+  <!-- Subscribe to newsletter -->
+  <section id="subscribe" class="card">
+    <h2>Subscribe to Our Newsletter</h2>
+    <form id="subscribe-form">
+      <input type="email" placeholder="Enter your email" required>
+      <button class="submit-btn" type="submit">Subscribe</button>
+    </form>
+  </section>
+
+
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <h3>Follow Us</h3>
+  <div class="social-icons">
+    <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+      <img src="https://cdn-icons-png.flaticon.com/24/733/733547.png" alt="Facebook" />
+    </a>
+    <a href="https://twitter.com" target="_blank" aria-label="Twitter">
+      <img src="https://cdn-icons-png.flaticon.com/24/733/733579.png" alt="Twitter" />
+    </a>
+    <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+      <img src="https://cdn-icons-png.flaticon.com/24/2111/2111463.png" alt="Instagram" />
+    </a>
+    <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">
+      <img src="https://cdn-icons-png.flaticon.com/24/174/174857.png" alt="LinkedIn" />
+    </a>
+  </div>
+  <p style="margin-top:15px;">&copy; 2024 Crowns4Queens_Beautyglam. All rights reserved.</p>
+</footer>
+
+<!-- Scripts for interactions -->
+<script>
+  // Image gallery data
+  const images = [
+    { src: "https://via.placeholder.com/600x400", description: "Beautiful landscape" },
+    { src: "https://via.placeholder.com/600x400?text=City+Skyline", description: "City Skyline" },
+    { src: "https://via.placeholder.com/600x400?text=Sunset+Beach", description: "Sunset Beach" },
+  ];
+  let currentImageIndex = 0;
+
+  const imgEl = document.getElementById('image');
+  const captionEl = document.getElementById('caption');
+
+  function showImage(index) {
+    imgEl.style.opacity = 0;
+    setTimeout(() => {
+      const data = images[index];
+      imgEl.src = data.src;
+      captionEl.innerHTML = `<strong>Description:</strong> ${data.description}`;
+      imgEl.onload = () => {
+        imgEl.style.opacity = 1;
+      }
+    }, 300);
+  }
+
+  document.getElementById('prev-button').addEventListener('click', () => {
+    currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+    showImage(currentImageIndex);
+  });
+  document.getElementById('next-button').addEventListener('click', () => {
+    currentImageIndex = (currentImageIndex + 1) % images.length;
+    showImage(currentImageIndex);
+  });
+
+  document.getElementById('learn-more-button').addEventListener('click', () => {
+    document.getElementById('our-work').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // FAQ toggle
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      q.classList.toggle('active');
+      const answer = q.nextElementSibling;
+      answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+    });
+  });
+
+  // Subscription form
+  document.getElementById('subscribe-form').addEventListener('submit', e => {
+    e.preventDefault();
+    alert('Thank you for subscribing!');
+  });
+
+  // Contact form
+  document.querySelector('#contact-form form').addEventListener('submit', e => {
+    e.preventDefault();
+    alert('Thank you for reaching out! We will contact you soon.');
+  });
+</script>
+</body>
+</html>

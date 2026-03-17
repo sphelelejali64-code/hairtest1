@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shop Assistant - FAQ</title>
+<!-- Google Fonts for better typography -->
+<link href="https://fonts.googleapis.com/css2?family=Helvetica+Neue&display=swap" rel="stylesheet" />
+<style>
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    margin: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #2e7d32;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+  }
+
+  /* Style for section titles */
+  h2 {
+    max-width: 800px;
+    margin: 30px auto 10px auto;
+    font-size: 2em;
+    color: #2e7d32;
+    border-bottom: 2px solid #66bb6a;
+    padding-bottom: 5px;
+  }
+
+  /* Search box for main FAQ */
+  #search {
+    display: block;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 10px 15px;
+    font-size: 1.2em;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+  }
+
+  /* Search box for hair waves FAQ */
+  #waves-search {
+    display: block;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 10px 15px;
+    font-size: 1.2em;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+  }
+
+  /* Question style */
+  .question {
+    max-width: 800px;
+    margin: 10px auto;
+    padding: 15px 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+  }
+
+  .question:hover {
+    background-color: #e8f5e9;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .question.active {
+    background-color: #c8e6c9;
+  }
+
+  /* Answer style */
+  .answer {
+    max-width: 800px;
+    margin: 0 auto 20px auto;
+    padding: 15px 20px;
+    border-radius: 8px;
+    border: 2px solid #66bb6a;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-size: 1.1em;
+    line-height: 1.6;
+    display: none; /* Hidden by default */
+  }
+
+  /* Style for the "Home Page" button link */
+  .green-button {
+    background-color: #28a745; /* Green color */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.2em;
+    text-decoration: none; /* Remove underline for links */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    display: inline-block;
+  }
+
+  .green-button:hover {
+    background-color: #218838; /* Darker green on hover */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  }
+
+
+
+/* FAQ styles */
+  .faq-item {
+    margin-bottom: 12px;
+  }
+  .faq-question {
+    background: #c8e6c9;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+  }
+  .faq-question:hover {
+    background: #b2d8b2;
+  }
+  .faq-answer {
+    display: none;
+    padding: 10px;
+    background: #f1f8e9;
+    border-radius: 6px;
+    margin-top: 8px;
+  }
+  .faq-question.active + .faq-answer {
+    display: block;
+  }
+
+
+</style>
+</head>
+<body>
+
+<h1>Shop Assistant - FAQ</h1>
+<!-- Search for main FAQ -->
+<input type="text" id="search" placeholder="Search questions..." onkeyup="filterQuestions()" />
+
+<!-- Main FAQ questions -->
+<div id="questions-container"></div>
+
+</div>
+
+<!-- Section for Installing Hair Waves -->
+<h2>Installing Hair Waves</h2>
+<!-- Search for Waves FAQ -->
+<input type="text" id="waves-search" placeholder="Search questions about hair waves..." onkeyup="filterWavesQuestions()" />
+
+<!-- Hair Waves FAQ questions -->
+<div id="waves-questions-container"></div>
+
+<!-- New section: How to apply clip-in extensions -->
+<div class="apply-clipin" id="apply-clipin">
+  <h2>How to Apply Clip-In Hair Extensions at Home</h2>
+  <p>Before we jump in, a quick note: this tutorial is for standard clip-in extensions. We’ll cover half-sets and ponytail styles in future tutorials. For now, here’s a simple, step-by-step process to securely attach your clip-in wefts for a flawless look.</p>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleAnswer('answer1')">Step 1: Prepare and Detangle Your Extensions</button>
+    <div class="faq-answer" id="answer1" style="display:none;">
+      <p>Ideally, your clip-ins are stored on a hanger inside a protective bag—perfect for maintaining their quality.</p>
+      <p>Gently remove them and brush through your extensions carefully. (Important: check out the video below to see the correct brushing technique for your extensions.)</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleAnswer('answer2')">Step 2: Prepare Your Natural Hair</button>
+    <div class="faq-answer" id="answer2" style="display:none;">
+      <p>Next, give your natural hair a quick, gentle brush to remove any tangles.</p>
+      <p>If you plan to straighten, add waves, or curl your hair, do it now. It’s best to style your natural hair beforehand, as applying heat directly to the extensions can cause damage.</p>
+      <p>For example, if your extensions are curly, curl your natural hair to match. If they’re straight, keep your hair sleek and smooth for a seamless blend.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleAnswer('answer3')">Step 3: Section Your Hair</button>
+    <div class="faq-answer" id="answer3" style="display:none;">
+      <p>Now, it’s time to section your hair. Grab a mirror and some clips for easy handling.</p>
+      <p>The video below demonstrates this beautifully (courtesy of Niamh), but here’s a quick written guide: Section the top quarter of your hair and clip it out of the way.</p>
+      <p>If your hair is fine or thin, consider backcombing the lower section to add volume—this will help the clips grip more securely.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleAnswer('answer4')">Step 4: Place and Secure the Weft</button>
+    <div class="faq-answer" id="answer4" style="display:none;">
+      <p>Position the weft close to your roots, ensuring it fits comfortably within the sectioned area.</p>
+      <p>If using multiple wefts, leave enough space between each for a natural appearance.</p>
+      <p>Tip: Measure the weft against your head the first time you try a new set. Once you find the perfect placement, mark it mentally so you won’t need to measure again.</p>
+      <p>Snap the clips into place, starting with the middle clip to keep everything aligned—this is especially helpful at the back.</p>
+      <p>Ensure the clips sit as close to your scalp as possible for maximum hold.</p>
+      <p>Once all extensions are clipped securely, you’re ready to style!</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleAnswer('answer5')">Step 5: Final Touches</button>
+    <div class="faq-answer" id="answer5" style="display:none;">
+      <p>Release the top section of your hair and check your reflection.</p>
+      <p>Make sure all clips are hidden, especially at the back where visibility is limited.</p>
+      <p>Gently run your fingers through or softly brush your hair to blend the extensions with your natural locks. Be cautious around the clips to avoid pulling them out.</p>
+      <p>Now, you’re all set to style your hair as desired and enjoy your gorgeous, natural-looking hair!</p>
+    </div>
+  </div>
+</div>
+
+
+  
+
+
+
+
+<!-- FAQ -->
+  <section id="faq" class="card">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-question">What products do you offer?</div>
+      <div class="faq-answer">We offer luxury hair extensions, wigs, styling products, and accessories.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">How long does delivery take?</div>
+      <div class="faq-answer">Delivery usually takes 3-7 business days. Expedited options available.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Can I return products?</div>
+      <div class="faq-answer">Yes, returns accepted within 14 days. Please see our Return Policy.</div>
+    </div>
+  </section>
+
+
+
+<!-- Link to Home Page -->
+<div style="text-align:center; margin-top:20px;">
+  <a href="index.html" class="green-button">Home Page</a>
+    <!-- Footer -->
+  <footer>
+    <!-- Social Media Section -->
+    <div id="social-media" style="margin-top: 30px; text-align: center;">
+      <h3 style="color:#2e7d32; margin-bottom: 15px;">Follow Us</h3>
+      <a href="https://facebook.com" target="_blank" aria-label="Facebook" style="margin: 0 10px; display: inline-block;">
+        <img src="https://cdn-icons-png.flaticon.com/24/733/733547.png" alt="Facebook" style="width:24px; height:24px; vertical-align: middle;">
+      </a>
+      <a href="https://twitter.com" target="_blank" aria-label="Twitter" style="margin: 0 10px; display: inline-block;">
+        <img src="https://cdn-icons-png.flaticon.com/24/733/733579.png" alt="Twitter" style="width:24px; height:24px; vertical-align: middle;">
+      </a>
+      <a href="https://instagram.com" target="_blank" aria-label="Instagram" style="margin: 0 10px; display: inline-block;">
+        <img src="https://cdn-icons-png.flaticon.com/24/2111/2111463.png" alt="Instagram" style="width:24px; height:24px; vertical-align: middle;">
+      </a>
+      <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn" style="margin: 0 10px; display: inline-block;">
+        <img src="https://cdn-icons-png.flaticon.com/24/174/174857.png" alt="LinkedIn" style="width:24px; height:24px; vertical-align: middle;">
+      </a>
+    </div>
+  </footer>
+
+  
+<script>
+const faqData = [
+  { q: "What is the background of your business?", a: "Our business was established in 2010, focusing on hair extensions, styling, and salon services. We have a team of experienced professionals dedicated to providing quality service." },
+  { q: "Where is your shop located?", a: "We are located in Umlazi, Section Umlazi, with easy access and ample parking available for clients." },
+  { q: "What products do you offer?", a: "We offer a variety of products including human hair extensions, wigs, hair care products, and styling tools." },
+  { q: "How do you deliver your products or services?", a: "We offer in-store services and home delivery for products within the province. Appointments are preferred for services." },
+  { q: "What are your business hours?", a: "Our business hours are Monday to Saturday, 9 AM to 6 PM. Closed on Sundays." },
+  { q: "Do I need to book an appointment?", a: "Yes, we recommend booking an appointment to ensure timely service, but walk-ins are welcome depending on availability." },
+  { q: "Do you offer walk-in services?", a: "Walk-in services are available, but booking ahead is recommended during busy hours." },
+  { q: "How long does a typical hair extension installation take?", a: "Typically, installation takes between 2 to 4 hours depending on the type and amount of extensions." },
+  { q: "What is the price range for your services?", a: "Service prices vary from R500 to R2000 depending on the style and length of extensions or treatments." },
+  { q: "Do you provide consultations before the service?", a: "Yes, we offer free consultations to discuss your needs and recommend the best options." },
+  { q: "How do I care for my hair extensions after installation?", a: "Follow the care instructions provided, avoid excessive heat, and schedule regular maintenance for longevity." },
+  { q: "How often should I come for maintenance or reinstallation?", a: "Maintenance is usually every 6 to 8 weeks, but it depends on the extension type and hair growth." },
+  { q: "Are your products suitable for all hair types?", a: "Yes, our products are suitable for most hair types, and our specialists can advise on the best options for you." },
+  { q: "Do you offer any discounts or loyalty programs?", a: "We offer loyalty discounts and promotional packages for regular clients. Contact us for current offers." },
+  { q: "What safety measures do you follow during the service?", a: "We follow strict hygiene, use quality products, and ensure a sanitized environment for your safety." },
+  { q: "Can I bring my own hair extensions?", a: "Yes, you can bring your own hair extensions, but please consult with our specialists beforehand." },
+  { q: "How long do hair extensions typically last?", a: "Hair extensions can last from 6 months up to a year with proper care and maintenance." },
+  { q: "Do you provide hair care products?", a: "We stock a range of hair care products, including shampoos, conditioners, and styling products." },
+  { q: "Are your services suitable for special occasions or events?", a: "Absolutely! We provide services tailored for weddings, parties, and special events." },
+  { q: "How can I contact you for more information?", a: "You can contact us via phone, WhatsApp, or visit our social media pages for more information." }
+];
+
+const wavesFAQData = [
+  { q: "What tools do I need to install hair waves?", a: "You will need a wave brush, durag or wave cap, hair pomade or wave grease, a fine-tooth or medium-tooth comb, and sometimes a hairdryer to set the waves." },
+  { q: "How do I prepare my hair for installing waves?", a: "Start with clean, damp hair. Brush your hair thoroughly to detangle and lay down the curls. Applying a small amount of wave grease or pomade helps to hold the hair in place." },
+  { q: "How long does it take to install waves?", a: "It varies depending on hair texture and desired wave depth. Typically, it takes about 2-4 weeks of consistent brushing and wearing a durag to develop deep, defined waves." },
+  { q: "How often should I brush my hair when installing waves?", a: "Brush your hair at least twice daily, especially before bed and in the morning, to train your hair to lay in the wave pattern." },
+  { q: "Do I need a durag or wave cap?", a: "Yes, wearing a durag or wave cap helps to compress the hair, maintain moisture, and enhance the wave pattern." },
+  { q: "Can I install waves on any hair type?", a: "Waves are easiest to achieve on hair that is 2A to 4A in curl pattern. Very curly or coarse hair may require more time and effort." },
+  { q: "How do I maintain my waves after installation?", a: "Continue brushing regularly, keep your hair moisturized, and wear your durag at night to preserve the wave pattern." },
+  { q: "What should I avoid during the wave installation process?", a: "Avoid over-washing your hair, which can dry out your scalp, and don’t neglect to moisturize. Also, avoid excessive use of harsh products." },
+  { q: "Is it necessary to cut or trim my hair?", a: "Regular trims help keep your hair healthy, but you don’t need to cut your hair specifically for waves. Growing out your hair to a consistent length helps with pattern development." },
+  { q: "How can I make my waves more defined?", a: "Focus on consistent brushing, moisturizing, and wearing a durag. Using a wave pomade or grease can also help define the pattern." }
+];
+
+// Function to create main FAQ elements
+function renderFAQs() {
+  const container = document.getElementById('questions-container');
+  faqData.forEach((item, index) => {
+    const questionDiv = document.createElement('div');
+    questionDiv.className = 'question';
+    questionDiv.innerText = `Q${index + 1}: ${item.q}`;
+    questionDiv.onclick = () => toggleAnswer(`q${index + 1}`);
+    container.appendChild(questionDiv);
+
+    const answerDiv = document.createElement('div');
+    answerDiv.id = `answer-q${index + 1}`;
+    answerDiv.className = 'answer';
+    answerDiv.innerHTML = item.a;
+    container.appendChild(answerDiv);
+  });
+}
+
+// Function to create hair waves FAQ elements
+function renderWavesFAQs() {
+  const container = document.getElementById('waves-questions-container');
+  wavesFAQData.forEach((item, index) => {
+    const questionDiv = document.createElement('div');
+    questionDiv.className = 'question';
+    questionDiv.innerText = `Q${index + 1}: ${item.q}`;
+    questionDiv.onclick = () => toggleAnswer(`q${index + 1}-waves`);
+    container.appendChild(questionDiv);
+
+    const answerDiv = document.createElement('div');
+    answerDiv.id = `answer-q${index + 1}-waves`;
+    answerDiv.className = 'answer';
+    answerDiv.innerHTML = item.a;
+    container.appendChild(answerDiv);
+  });
+}
+
+// Toggle answer display
+function toggleAnswer(questionId) {
+  document.querySelectorAll('.answer').forEach(div => {
+    div.style.display = 'none';
+  });
+  document.querySelectorAll('.question').forEach(div => {
+    div.classList.remove('active');
+  });
+  const answerDiv = document.getElementById('answer-' + questionId);
+  if (answerDiv) {
+    answerDiv.style.display = 'block';
+    // Add active style
+    document.querySelectorAll('.question').forEach(div => {
+      if (div.innerText.includes(questionId.replace('q', 'Q'))) {
+        div.classList.add('active');
+      }
+    });
+  }
+}
+
+// Filter main FAQ questions
+function filterQuestions() {
+  const input = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.question').forEach(div => {
+    const text = div.innerText.toLowerCase();
+    if (text.includes(input)) {
+      div.style.display = '';
+    } else {
+      div.style.display = 'none';
+    }
+  });
+}
+
+// Filter hair waves FAQ questions
+function filterWavesQuestions() {
+  const input = document.getElementById('waves-search').value.toLowerCase();
+  document.querySelectorAll('#waves-questions-container .question').forEach(div => {
+    const text = div.innerText.toLowerCase();
+    if (text.includes(input)) {
+      div.style.display = '';
+    } else {
+      div.style.display = 'none';
+    }
+  });
+}
+
+// Initialize FAQs on page load
+window.onload = () => {
+  renderFAQs();
+  renderWavesFAQs();
+};
+
+ // FAQ toggle
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      q.classList.toggle('active');
+      const answer = q.nextElementSibling;
+      answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+    });
+  });
+
+
+  
+
+ 
+  
+ 
+</script>
+
+</body>
+</html>
